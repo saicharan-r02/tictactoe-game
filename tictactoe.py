@@ -196,40 +196,40 @@ class TicTacToeGUI:
         Scores terminal states relative to search depth so the AI
         prefers faster wins and longer losses.
         """
-        if self.check_winner_board(board, "O"):
-            return 10 - depth 
-        if self.check_winner_board(board, "X"):
-            return depth - 10 
+        if self.check_winner_board(board,"O"):
+            return 10-depth 
+        if self.check_winner_board(board,"X"):
+            return depth-10 
         if self.is_draw_board(board):
             return 0
 
         if is_maximizing:
-            best_score = -math.inf
+            best_score=-math.inf
             for row, col in self.get_available_moves(board):
-                board[row][col] = "O"
-                score = self.minimax(board, depth + 1, False)
-                board[row][col] = " "
-                best_score = max(best_score, score)
+                board[row][col]="O"
+                score=self.minimax(board,depth+1,False)
+                board[row][col]=" "
+                best_score=max(best_score,score)
             return best_score
         else:
-            best_score = math.inf
-            for row, col in self.get_available_moves(board):
-                board[row][col] = "X"
-                score = self.minimax(board, depth + 1, True)
-                board[row][col] = " "
-                best_score = min(best_score, score)
+            best_score=math.inf
+            for row,col in self.get_available_moves(board):
+                board[row][col]="X"
+                score=self.minimax(board,depth+1,True)
+                board[row][col]=" "
+                best_score=min(best_score,score)
             return best_score
 
-    def hard_ai(self, board):
-        best_score = -math.inf
-        best_move = None
-        for row, col in self.get_available_moves(board):
-            board[row][col] = "O"
-            score = self.minimax(board, 0, False)
-            board[row][col] = " "
-            if score > best_score:
-                best_score = score
-                best_move = (row, col)
+    def hard_ai(self,board):
+        best_score=-math.inf
+        best_move=None
+        for row,col in self.get_available_moves(board):
+            board[row][col]="O"
+            score=self.minimax(board,0,False)
+            board[row][col]=" "
+            if score>best_score:
+                best_score=score
+                best_move=(row,col)
         return best_move
 
     def medium_ai(self, board):
@@ -243,7 +243,7 @@ class TicTacToeGUI:
         elif difficulty=="hard":
             return self.hard_ai(board)
 
-if __name__ == "__main__":
-    root = tk.Tk()
-    game = TicTacToeGUI(root)
+if __name__=="__main__":
+    root=tk.Tk()
+    game=TicTacToeGUI(root)
     root.mainloop()
