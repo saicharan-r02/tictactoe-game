@@ -54,7 +54,6 @@ You can verify your installation by running:
 python --version
 ```
 ---
-
 ## Clone the Repository
 ```bash
 git clone https://github.com/saicharan-r02/tictactoe-game
@@ -86,13 +85,11 @@ The game window will open automatically.
 # 🤖 AI Difficulty Levels
 
 ## 🟢 Easy
-
 * Computer selects moves randomly.
 * Suitable for beginners.
 ---
 
 ## 🟡 Medium
-
 * Combines Easy and Hard strategies.
 * 50% chance of making a random move.
 * 50% chance of using the Minimax algorithm.
